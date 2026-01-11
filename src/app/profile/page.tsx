@@ -27,16 +27,16 @@ export default function ProfilePage() {
                     data-ai-hint={profileAvatar.imageHint}
                 />
             )}
-            <AvatarFallback>CS</AvatarFallback>
+            <AvatarFallback>PS</AvatarFallback>
           </Avatar>
-          <CardTitle className="font-headline text-2xl">Alex Doe</CardTitle>
+          <CardTitle className="font-headline text-2xl">Priya Singh</CardTitle>
           <Badge variant="outline" className="mt-2">Citizen</Badge>
         </CardHeader>
         <CardContent className="mt-4 grid gap-4 text-sm">
           <div className="flex items-center">
             <User className="w-5 h-5 mr-3 text-muted-foreground" />
             <span className="font-semibold">Username:</span>
-            <span className="ml-2 text-muted-foreground">alex_doe</span>
+            <span className="ml-2 text-muted-foreground">priya_singh</span>
           </div>
           <div className="flex items-center">
             <MapPin className="w-5 h-5 mr-3 text-muted-foreground" />
