@@ -31,6 +31,8 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { issueCategories } from '@/lib/data';
+import { useIssues } from '@/context/issue-context';
+import type { IssueCategory } from '@/lib/types';
 
 const formSchema = z.object({
   title: z.string().min(5, { message: 'Title must be at least 5 characters.' }),
@@ -46,6 +48,7 @@ interface ReportIssueModalProps {
 
 export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
   const { toast } = useToast();
+  const { addIssue } = useIssues();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -56,7 +59,14 @@ export function ReportIssueModal({ isOpen, onClose }: ReportIssueModalProps) {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log('New Issue Submitted:', values);
+    addIssue({
+      ...values,
+      id: new Date().toISOString(),
+      reportedAt: new Date().toISOString(),
+      status: 'Reported',
+      reportedBy: 'user',
+      category: values.category as IssueCategory,
+    });
     toast({
       title: '✅ Issue Reported Successfully!',
       description: "Thanks for helping improve our community.",

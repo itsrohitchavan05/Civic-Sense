@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import { IssueList } from '@/components/issues/issue-list';
 import { IssueDetailsModal } from '@/components/issues/issue-details-modal';
-import { myReports } from '@/lib/data';
 import type { Issue } from '@/lib/types';
+import { useIssues } from '@/context/issue-context';
 
 export default function MyReportsPage() {
+  const { myReports } = useIssues();
   const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null);
 
   const handleCardClick = (issue: Issue) => {

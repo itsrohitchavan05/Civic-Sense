@@ -63,8 +63,6 @@ export const allIssues: Issue[] = [
   },
 ];
 
-export const myReports = allIssues.filter((issue) => issue.reportedBy === 'user');
-
 export const issueCategories: Issue['category'][] = [
   'Road',
   'Sanitation',

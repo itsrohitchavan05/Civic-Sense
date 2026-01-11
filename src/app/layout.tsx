@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AppLayout } from '@/components/layout/app-layout';
 import { Toaster } from '@/components/ui/toaster';
+import { IssueProvider } from '@/context/issue-context';
 
 export const metadata: Metadata = {
   title: 'Civic Sense',
@@ -24,7 +25,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <AppLayout>{children}</AppLayout>
+        <IssueProvider>
+          <AppLayout>{children}</AppLayout>
+        </IssueProvider>
         <Toaster />
       </body>
     </html>

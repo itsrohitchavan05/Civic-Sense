@@ -1,12 +1,17 @@
+"use client";
+
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { User, MapPin, Shield } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useIssues } from '@/context/issue-context';
+
 
 export default function ProfilePage() {
   const profileAvatar = PlaceHolderImages.find(p => p.id === 'profile-avatar');
+  const { myReports } = useIssues();
 
   return (
     <div className="flex flex-col gap-6">
@@ -46,7 +51,7 @@ export default function ProfilePage() {
           <div className="flex items-center">
             <Shield className="w-5 h-5 mr-3 text-muted-foreground" />
             <span className="font-semibold">Issues Reported:</span>
-            <span className="ml-2 text-muted-foreground">2</span>
+            <span className="ml-2 text-muted-foreground">{myReports.length}</span>
           </div>
         </CardContent>
       </Card>
