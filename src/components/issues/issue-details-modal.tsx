@@ -23,9 +23,9 @@ export function IssueDetailsModal({ issue, isOpen, onClose }: IssueDetailsModalP
       <DialogContent className="sm:max-w-[425px] md:max-w-[600px]">
         <DialogHeader>
           <DialogTitle className="font-headline text-2xl">{issue.title}</DialogTitle>
-          <DialogDescription className="flex items-center gap-4 pt-2">
+          <div className="flex items-center gap-4 pt-2 text-sm text-muted-foreground">
             <IssueStatusBadge status={issue.status} />
-          </DialogDescription>
+          </div>
         </DialogHeader>
         <Separator />
         <div className="grid gap-6 py-4">
